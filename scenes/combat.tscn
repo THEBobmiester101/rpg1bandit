@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dgsubv6yjecia"]
+
+[ext_resource type="Script" path="res://scripts/combat.gd" id="1_ceb2s"]
+
+[node name="Combat" type="Node"]
+script = ExtResource("1_ceb2s")
