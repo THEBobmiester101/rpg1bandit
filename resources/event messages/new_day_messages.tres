@@ -1,0 +1,5 @@
+[gd_resource type="Resource" format=3 uid="uid://or510ednx2xm"]
+
+[resource]
+resource_local_to_scene = true
+metadata/new_day_messages = PackedStringArray("it\'s a new day")

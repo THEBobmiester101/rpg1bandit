@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://pli3cykvrebx"]
+
+[ext_resource type="Resource" uid="uid://or510ednx2xm" path="res://resources/event messages/new_day_messages.tres" id="1_84b5l"]
+[ext_resource type="Script" path="res://scripts/event_messages_script.gd" id="1_x83jo"]
+[ext_resource type="Resource" uid="uid://dfoavsvfa3rl4" path="res://resources/event messages/new_game_messages.tres" id="2_4sv7g"]
+
+[resource]
+script = ExtResource("1_x83jo")
+new_game_messages = ExtResource("2_4sv7g")
+new_day_messages = ExtResource("1_84b5l")
