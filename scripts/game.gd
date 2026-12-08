@@ -1,6 +1,7 @@
 extends Node
 
-signal game_state_changed
+signal game_state_changed_from
+signal game_state_changed_to
 
 @onready var player: Node = $Player
 @onready var user_input_handler: Node = $UserInputHandler
@@ -21,17 +22,18 @@ var rest_permission := true
 enum GameState { MAIN, FIGHT, SHOP, REST, NEWDAY }
 enum UserInputState { AWAITING, PROCESSING}
 var game_state := GameState.MAIN:
-	set(input):
-		if GameState.find_key(input):
-			pass
-		if input in GameState:
-			game_state = input
-			game_state_changed.emit(input)
-			for state in GameState:
-				if state == input:
-					print("game_state set to <" + str(state) + ">")
+	set(input):		# handles setting a new game_state
+		print("debug set(game_state): attempting to change game_state index from <", str(game_state), "> to <", str(input), ">")
+		var key_found : String = GameState.find_key(input)
+		if key_found:
+			print("debug set(game_state): valid key found")
+			game_state_changed_from.emit(GameState.find_key(game_state))
+			game_state = GameState[key_found]
+			game_state_changed_to.emit(key_found)
+			print("debug set(game_state): game_state set to <" + str(key_found) + "> which is GameState index <" + str(GameState[key_found]) + ">")
 		else:
-			print("attempted to set an invalid game_state: <" + str(input) + ">")
+			print("debug set(game_state): invalid key")
+			print("debug set(game_state): attempted to set invalid game_state <" + str(input) + ">")
 var user_input_state := UserInputState.AWAITING
 
 var user_input := ""			# user's input BEFORE validation
@@ -50,29 +52,38 @@ func _init() -> void:
 	event_messages_dict = preload("res://resources/event messages/new_day_messages.tres")
 	
 	
-func update_states(menu_name := "") -> void:
-	if user_input_validated:
-		user_input_state = UserInputState.PROCESSING
-		if user_input_validated in menu.get_node("Main"):
-			pass
+func update_states(menu_name := "", is_quit := false) -> void:
+	user_input_state = UserInputState.PROCESSING
+	if is_quit:
+		set("game_state", GameState.MAIN)
+		pass
+	elif user_input_validated:
 		match game_state:
 			GameState.MAIN:
+				#print("state main")
 				set("game_state", GameState[user_input_validated.to_upper()])
 				pass
 			
 			GameState.FIGHT:
-				print("state fight")
-				await_input()
+				#print("state fight")
+				pass
+				
+			GameState.SHOP:
+				#print("state shop")
+				pass
+				
+			GameState.REST:
+				#print("state rest")
 				pass
 				
 			GameState.NEWDAY:
-				print("state new_day")
+				#print("state new_day")
 				end_day()
 				new_day()
 				pass
-		# then update game_state
-	else:
-		user_input_state = UserInputState.AWAITING
+		
+	user_input_validated = ""
+	user_input_state = UserInputState.AWAITING
 
 func _process(delta: float) -> void:
 	match user_input_state:
@@ -169,10 +180,6 @@ func end_day() -> void:
 	day_events_summary.clear()
 	
 	
-func await_input() -> void:
-	pass
-	
-	
 func on_death():
 	end_day()
 	print(player_name + "\'s journey ends.")
@@ -189,10 +196,11 @@ func _on_user_input_handler_user_input(input: String) -> void:
 				if input in suboption:
 					user_input_validated = option_entry.to_lower()
 					user_input = input
-					update_states(child.name)
+					var is_quit = false
+					if child.name == "Global" && option_entry == "exit":
+						is_quit = true
+						update_states(child.name, is_quit)
+					else:
+						update_states(child.name, is_quit)
 					return
 	
-	
-func invalid_input(valid_inputs: Array[String]):
-	
-	pass
