@@ -22,7 +22,7 @@ enum GameState { MAIN, FIGHT, SHOP, REST, NEWDAY }
 enum UserInputState { AWAITING, PROCESSING}
 var game_state := GameState.MAIN:
 	set(input):
-		if input in GameState:
+		if input in GameState.keys():
 			game_state = input
 			game_state_changed.emit(input)
 			for state in GameState:
@@ -51,11 +51,10 @@ func _init() -> void:
 func update_states(menu_name := "") -> void:
 	if user_input_validated:
 		user_input_state = UserInputState.PROCESSING
-		if user_input_validated in menu.get_child("Main"):
+		if user_input_validated in menu.get_node("Main"):
 			pass
 		match game_state:
 			GameState.MAIN:
-					
 				set("game_state", GameState[user_input_validated.to_upper()])
 				pass
 			
@@ -74,68 +73,67 @@ func update_states(menu_name := "") -> void:
 		user_input_state = UserInputState.AWAITING
 
 func _process(delta: float) -> void:
-	update_states() # updates user_input_state and game_state
 	match user_input_state:
 		UserInputState.AWAITING:
 			return
 		UserInputState.PROCESSING:
 			pass
-	match game_state:
-		GameState.MAIN:
-			print("state main")
-			await_input()
-			pass
-			
-		GameState.FIGHT:
-			print("state fight")
-			await_input()
-			pass
-			
-		GameState.NEWDAY:
-			print("state new_day")
-			end_day()
-			new_day()
-			pass
-			print("Choose a name for your character: ")
-			print("What would you like to do?")
-			#match GameBase.get_input_option(GAME_OPTIONS):
-				#case 1:
-			if fight_permission == true:
-				rest_permission = false
-				#fight = Fight(3)
-				#while fight.loop(): 
-				#	pass
-				#del fight
-			else:
-				print("You're taking it easy today, remember?")
-
-				#case 2:
-			if rest_permission == true:
-				player.heal(player.max_health / 2)
-				fight_permission = false
-				rest_permission = false
-				day_events_summary.append("Rested for most of the day")
-				print("Took most of the day to rest and recover")
-			elif fight_permission == true:
-				print("You can't rest on a day you got in a fight!")
-			else:
-				print("You're already taking the day to rest!")
-
-				#case 3:
-			print("\nWelcome to the shop.")
-			#while shop.loop(player):
-				#print()
-			#print("See you 'round\n")
-
-				#case 4:
-			end_day()
-			new_day()
-
-				#case 5:
-			#return False
+	#match game_state:
+		#GameState.MAIN:
+			#print("state main")
+			#await_input()
+			#pass
 			#
-			#print()
-			#return True
+		#GameState.FIGHT:
+			#print("state fight")
+			#await_input()
+			#pass
+			#
+		#GameState.NEWDAY:
+			#print("state new_day")
+			#end_day()
+			#new_day()
+			#pass
+			#print("Choose a name for your character: ")
+			#print("What would you like to do?")
+			##match GameBase.get_input_option(GAME_OPTIONS):
+				##case 1:
+			#if fight_permission == true:
+				#rest_permission = false
+				##fight = Fight(3)
+				##while fight.loop(): 
+				##	pass
+				##del fight
+			#else:
+				#print("You're taking it easy today, remember?")
+#
+				##case 2:
+			#if rest_permission == true:
+				#player.heal(player.max_health / 2)
+				#fight_permission = false
+				#rest_permission = false
+				#day_events_summary.append("Rested for most of the day")
+				#print("Took most of the day to rest and recover")
+			#elif fight_permission == true:
+				#print("You can't rest on a day you got in a fight!")
+			#else:
+				#print("You're already taking the day to rest!")
+#
+				##case 3:
+			#print("\nWelcome to the shop.")
+			##while shop.loop(player):
+				##print()
+			##print("See you 'round\n")
+#
+				##case 4:
+			#end_day()
+			#new_day()
+#
+				##case 5:
+			##return False
+			##
+			##print()
+			##return True
 
 
 func game_loop() -> void:
@@ -185,7 +183,7 @@ func _on_user_input_handler_user_input(input: String) -> void:
 		# scrubs strings using .to_lower()
 	for child in menu.get_children():
 		for option_entry in child.INPUTS:
-			for suboption in option_entry.map(func(s): return s.to_lower()):
+			for suboption in child.INPUTS[option_entry].map(func(s): return s.to_lower()):
 				if input in suboption:
 					user_input_validated = option_entry.to_lower()
 					user_input = input
