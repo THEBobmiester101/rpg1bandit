@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://dv1ywdlm871pl"]
+[gd_scene load_steps=3 format=3 uid="uid://dv1ywdlm871pl"]
 
+[ext_resource type="PackedScene" uid="uid://dm710dqysxvf2" path="res://scenes/shop.tscn" id="1_khr1i"]
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_ngtnl"]
 
-[node name="game" type="Node"]
+[node name="Game" type="Node"]
 script = ExtResource("1_ngtnl")
+
+[node name="Shop" parent="." instance=ExtResource("1_khr1i")]

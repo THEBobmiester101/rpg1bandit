@@ -1,6 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://cbp5ryiyvdl75"]
+[gd_scene format=3 uid="uid://dm710dqysxvf2"]
 
-[ext_resource type="Script" path="res://scripts/shop.gd" id="1_1paqh"]
+[node name="Shop" type="Node"]
 
-[node name="shop" type="Node"]
-script = ExtResource("1_1paqh")
+[node name="GreatSword" type="Node" parent="."]
+
+[node name="HeartyMeal" type="Node" parent="."]
+
+[node name="Shield" type="Node" parent="."]
+
+[node name="MoonRock" type="Node" parent="."]
+
+[node name="ViciousRing" type="Node" parent="."]
+
+[node name="PotionToughness" type="Node" parent="."]
+
+[node name="RingOfTheFleetFox" type="Node" parent="."]

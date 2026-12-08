@@ -1,43 +1,43 @@
 extends Node
 
-var combat_scene = preload("res://scenes/combat.tscn")
-var shop_scene = preload("res://scenes/shop.tscn")
-var await_input: bool = false
+const Interaction = preload("res://scripts/interaction.gd")
+var _interaction_stack: Array[Interaction] = []
 
-var GAME_OPTIONS = [
-	"Find enemy to fight", # 1
-	"Rest and recover",    # 2
-	"Visit shop",          # 3
-	"Next day",            # 4
-	"Quit"                 # 5
-]
+func push_interaction(interaction: Interaction) -> void:
+	_interaction_stack.append(interaction)
+	interaction.enter(self)
+
+func pop_interaction() -> void:
+	_interaction_stack[-1].exit()
+	_interaction_stack.pop_back()
 
 
-# Called when the node enters the scene tree for the first time.
+const MainInteraction = preload("res://scripts/main_interaction.gd")
 func _ready() -> void:
-	receive_control(null)
+	push_interaction(MainInteraction.new())
 
 
-# to be called by subscenes to return control to main scene
-func receive_control(caller: Node) -> void:
-	set_process(true)
-	if caller != null:
-		caller.queue_free()
-	
-	print("What would you like to do?")
-	for i in range(len(GAME_OPTIONS)):
-		print(i+1, ": ", GAME_OPTIONS[i])
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+var input_request = null
 func _process(delta: float) -> void:
-	if Input.is_key_pressed(KEY_1):
-		var instance = combat_scene.instantiate()
-		add_child(instance)
-		set_process(false)
-	if Input.is_key_pressed(KEY_3):
-		var instance = shop_scene.instantiate()
-		add_child(instance)
-		set_process(false)
-	if Input.is_key_pressed(KEY_5):
-		get_tree().quit()
+	if input_request == null:
+		print()
+		input_request = _interaction_stack[-1].request_input()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey:
+		return
+	if event.pressed:
+		var input = 1 if event.keycode == KEY_1 else (
+					2 if event.keycode == KEY_2 else (
+					3 if event.keycode == KEY_3 else (
+					4 if event.keycode == KEY_4 else (
+					5 if event.keycode == KEY_5 else (
+					6 if event.keycode == KEY_6 else (
+					7 if event.keycode == KEY_7 else (
+					8 if event.keycode == KEY_8 else (
+					9 if event.keycode == KEY_9 else (
+					0 if event.keycode == KEY_0 else -1 )))))))))
+		if input in input_request:
+			_interaction_stack[-1].handle_input(input)
+			input_request = null
