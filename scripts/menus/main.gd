@@ -5,5 +5,5 @@ const INPUTS := {
 	"fight" : ["Find enemy to fight"],
 	"rest" : ["Rest and recover"],
 	"shop" : ["Visit shop"],
-	"next_day" : ["Next day"]
+	"newday" : ["Next day", "new day", "newday"]
 }

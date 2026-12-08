@@ -52,9 +52,9 @@ func _init() -> void:
 	event_messages_dict = preload("res://resources/event messages/new_day_messages.tres")
 	
 	
-func update_states(menu_name := "", is_quit := false) -> void:
+func update_states(menu_name := "", exit_state := false) -> void:
 	user_input_state = UserInputState.PROCESSING
-	if is_quit:
+	if exit_state:
 		set("game_state", GameState.MAIN)
 		pass
 	elif user_input_validated:
@@ -196,11 +196,9 @@ func _on_user_input_handler_user_input(input: String) -> void:
 				if input in suboption:
 					user_input_validated = option_entry.to_lower()
 					user_input = input
-					var is_quit = false
+					var is_exit = false
 					if child.name == "Global" && option_entry == "exit":
-						is_quit = true
-						update_states(child.name, is_quit)
-					else:
-						update_states(child.name, is_quit)
+						is_exit = true
+					update_states(child.name, is_exit)
 					return
 	
