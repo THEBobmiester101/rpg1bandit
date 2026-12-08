@@ -22,7 +22,9 @@ enum GameState { MAIN, FIGHT, SHOP, REST, NEWDAY }
 enum UserInputState { AWAITING, PROCESSING}
 var game_state := GameState.MAIN:
 	set(input):
-		if input in GameState.keys():
+		if GameState.find_key(input):
+			pass
+		if input in GameState:
 			game_state = input
 			game_state_changed.emit(input)
 			for state in GameState:
