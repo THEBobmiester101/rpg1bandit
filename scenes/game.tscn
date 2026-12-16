@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dnbra2lodbts7"]
+[gd_scene load_steps=16 format=3 uid="uid://dnbra2lodbts7"]
 
 [ext_resource type="Theme" uid="uid://usr2x7dctes0" path="res://assets/text_themes/console_theme.tres" id="1_134rs"]
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_bddvy"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/menus/rest.gd" id="12_fnum7"]
 [ext_resource type="Script" path="res://scripts/menus/global.gd" id="12_wcy55"]
 [ext_resource type="Script" path="res://scripts/menus/new_day.gd" id="13_o8kae"]
+[ext_resource type="Script" path="res://scripts/state_machine.gd" id="14_gjfxx"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_p53nm"]
 
@@ -89,5 +90,18 @@ script = ExtResource("13_o8kae")
 
 [node name="Global" type="Node" parent="Menus"]
 script = ExtResource("12_wcy55")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("14_gjfxx")
+
+[node name="MainState" type="Node" parent="StateMachine"]
+
+[node name="Fight" type="Node" parent="StateMachine"]
+
+[node name="Shop" type="Node" parent="StateMachine"]
+
+[node name="Rest" type="Node" parent="StateMachine"]
+
+[node name="NewDay" type="Node" parent="StateMachine"]
 
 [connection signal="user_input" from="UserInputHandler" to="." method="_on_user_input_handler_user_input"]

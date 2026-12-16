@@ -31,6 +31,7 @@ var game_state := GameState.MAIN:
 			game_state = GameState[key_found]
 			game_state_changed_to.emit(key_found)
 			print("debug set(game_state): game_state set to <" + str(key_found) + "> which is GameState index <" + str(GameState[key_found]) + ">")
+			
 		else:
 			print("debug set(game_state): invalid key")
 			print("debug set(game_state): attempted to set invalid game_state <" + str(input) + ">")
