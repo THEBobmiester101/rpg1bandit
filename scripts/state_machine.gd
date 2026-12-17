@@ -6,8 +6,16 @@ class_name StateMachine
 var current_state : State
 var states : Dictionary = {}
 
+var permissions := {
+	"can_fight"	: true,
+	"can_rest"	: true
+}
+
+@onready var user_input_handler: Node = $"../UserInputHandler"
+
 
 func _ready() -> void:
+	
 	# Register all child states
 	for child in get_children():
 		if child is State:
@@ -30,9 +38,9 @@ func _physics_process(delta: float) -> void:
 		current_state.physics_update(delta)
 	
 	
-func _input(event: InputEvent) -> void:
-	if current_state:
-		current_state.handle_input(event)
+#func _input(event: InputEvent) -> void:
+	#if current_state:
+		#current_state.handle_input(event)
 
 
 func change_state(new_state_name: String) -> void:
@@ -45,3 +53,8 @@ func change_state(new_state_name: String) -> void:
 	if current_state:
 		current_state.enter()
 	pass
+	
+	
+func _on_user_input_handler_user_input(input : String) -> void:
+	if current_state:
+		current_state.handle_input(input)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dnbra2lodbts7"]
+[gd_scene load_steps=21 format=3 uid="uid://dnbra2lodbts7"]
 
 [ext_resource type="Theme" uid="uid://usr2x7dctes0" path="res://assets/text_themes/console_theme.tres" id="1_134rs"]
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_bddvy"]
@@ -14,6 +14,11 @@
 [ext_resource type="Script" path="res://scripts/menus/global.gd" id="12_wcy55"]
 [ext_resource type="Script" path="res://scripts/menus/new_day.gd" id="13_o8kae"]
 [ext_resource type="Script" path="res://scripts/state_machine.gd" id="14_gjfxx"]
+[ext_resource type="Script" path="res://scripts/main_state.gd" id="15_htpir"]
+[ext_resource type="Script" path="res://scripts/fight_state.gd" id="16_vtwxp"]
+[ext_resource type="Script" path="res://scripts/shop_state.gd" id="17_8sgf8"]
+[ext_resource type="Script" path="res://scripts/rest_state.gd" id="18_1mjsn"]
+[ext_resource type="Script" path="res://scripts/new_day.gd" id="19_381b8"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_p53nm"]
 
@@ -95,13 +100,18 @@ script = ExtResource("12_wcy55")
 script = ExtResource("14_gjfxx")
 
 [node name="MainState" type="Node" parent="StateMachine"]
+script = ExtResource("15_htpir")
 
-[node name="Fight" type="Node" parent="StateMachine"]
+[node name="FightState" type="Node" parent="StateMachine"]
+script = ExtResource("16_vtwxp")
 
-[node name="Shop" type="Node" parent="StateMachine"]
+[node name="ShopState" type="Node" parent="StateMachine"]
+script = ExtResource("17_8sgf8")
 
-[node name="Rest" type="Node" parent="StateMachine"]
+[node name="RestState" type="Node" parent="StateMachine"]
+script = ExtResource("18_1mjsn")
 
-[node name="NewDay" type="Node" parent="StateMachine"]
+[node name="NewDayState" type="Node" parent="StateMachine"]
+script = ExtResource("19_381b8")
 
-[connection signal="user_input" from="UserInputHandler" to="." method="_on_user_input_handler_user_input"]
+[connection signal="user_input" from="UserInputHandler" to="StateMachine" method="_on_user_input_handler_user_input"]
