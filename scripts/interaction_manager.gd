@@ -1,33 +1,32 @@
 extends Node
 
-var _interaction_stack: Array[Node] = []
+var _interaction_stack: Array[Interaction] = []
 
-func _on_push_interaction(type: Variant) -> void:
-	var new_interaction = type.create()
-	_interaction_stack.append(new_interaction)
-	new_interaction.push_interaction.connect(_on_push_interaction)
-	new_interaction.pop_interaction.connect(_on_pop_interaction)
-	new_interaction.switch_interaction.connect(_on_switch_interaction)
-	new_interaction.enter()
+func _on_push_interaction(interaction: Interaction) -> void:
+	_interaction_stack.append(interaction)
+	interaction.push_interaction.connect(_on_push_interaction)
+	interaction.pop_interaction.connect(_on_pop_interaction)
+	interaction.switch_interaction.connect(_on_switch_interaction)
+	print("------------------------")
+	interaction.enter()
 
 func _on_pop_interaction() -> void:
-	var old_interaction = _interaction_stack.pop_back()
-	old_interaction.push_interaction.disconnect(_on_push_interaction)
-	old_interaction.pop_interaction.disconnect(_on_pop_interaction)
-	old_interaction.switch_interaction.disconnect(_on_switch_interaction)
-	old_interaction.exit()
-
-func _on_switch_interaction(type: Variant) -> void:
+	var interaction = _interaction_stack.pop_back()
+	interaction.push_interaction.disconnect(_on_push_interaction)
+	interaction.pop_interaction.disconnect(_on_pop_interaction)
+	interaction.switch_interaction.disconnect(_on_switch_interaction)
+	interaction.exit()
+	print("------------------------")
+	
+func _on_switch_interaction(interaction: Interaction) -> void:
 	_on_pop_interaction()
-	_on_push_interaction(type)
+	_on_push_interaction(interaction)
 
 
 
-
-const MainInteraction = preload("res://scripts/main_interaction.gd")
 func _ready() -> void:
 	Interaction.game = get_parent()
-	_on_push_interaction(MainInteraction)
+	_on_push_interaction(MainInteraction.new())
 
 
 var input_request = null

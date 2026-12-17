@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://dm710dqysxvf2"]
+[gd_scene load_steps=2 format=3 uid="uid://dm710dqysxvf2"]
+
+[ext_resource type="Script" path="res://scripts/shop_interaction.gd" id="1_h470b"]
 
 [node name="Shop" type="Node"]
+script = ExtResource("1_h470b")
 
 [node name="GreatSword" type="Node" parent="."]
 

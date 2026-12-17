@@ -1,12 +1,6 @@
 class_name MainInteraction extends Interaction
 
-static func create():
-	return MainInteraction.new()
-
-
-
-const CombatInteraction = preload("res://scripts/combat_interaction.gd")
-const ShopInteraction = preload("res://scripts/shop_interaction.gd")
+const CombatScene = preload("res://scenes/combat.tscn")
 
 func enter() -> void:
 	pass
@@ -27,8 +21,13 @@ func request_input() -> Array[int]:
 
 func handle_input(input: int) -> void:
 	match input:
-		1: push_interaction.emit(CombatInteraction)
-		3: push_interaction.emit(ShopInteraction)
+		# the combat scene is re-instantiated every time
+		1: 
+			var combat = CombatScene.instantiate()
+			game.add_child(combat)
+			push_interaction.emit(combat)
+		# the shop is one and the same throughout the game
+		3: push_interaction.emit(game.find_child("Shop"))
 		5: game.get_tree().quit()
 
 
