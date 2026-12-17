@@ -1,20 +1,33 @@
 extends Node
 
-const Interaction = preload("res://scripts/interaction.gd")
-var _interaction_stack: Array[Interaction] = []
+var _interaction_stack: Array[Node] = []
 
-func push_interaction(interaction: Interaction) -> void:
-	_interaction_stack.append(interaction)
-	interaction.enter(self)
+func _on_push_interaction(type: Variant) -> void:
+	var new_interaction = type.create()
+	_interaction_stack.append(new_interaction)
+	new_interaction.push_interaction.connect(_on_push_interaction)
+	new_interaction.pop_interaction.connect(_on_pop_interaction)
+	new_interaction.switch_interaction.connect(_on_switch_interaction)
+	new_interaction.enter()
 
-func pop_interaction() -> void:
-	_interaction_stack[-1].exit()
-	_interaction_stack.pop_back()
+func _on_pop_interaction() -> void:
+	var old_interaction = _interaction_stack.pop_back()
+	old_interaction.push_interaction.disconnect(_on_push_interaction)
+	old_interaction.pop_interaction.disconnect(_on_pop_interaction)
+	old_interaction.switch_interaction.disconnect(_on_switch_interaction)
+	old_interaction.exit()
+
+func _on_switch_interaction(type: Variant) -> void:
+	_on_pop_interaction()
+	_on_push_interaction(type)
+
+
 
 
 const MainInteraction = preload("res://scripts/main_interaction.gd")
 func _ready() -> void:
-	push_interaction(MainInteraction.new())
+	Interaction.game = get_parent()
+	_on_push_interaction(MainInteraction)
 
 
 var input_request = null
