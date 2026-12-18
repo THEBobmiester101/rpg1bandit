@@ -1,24 +1,16 @@
-[gd_scene load_steps=15 format=3 uid="uid://dnbra2lodbts7"]
+[gd_scene load_steps=9 format=3 uid="uid://dnbra2lodbts7"]
 
 [ext_resource type="Theme" uid="uid://usr2x7dctes0" path="res://assets/text_themes/console_theme.tres" id="1_134rs"]
-[ext_resource type="Script" path="res://scripts/game.gd" id="1_bddvy"]
 [ext_resource type="Script" path="res://scripts/user_input_handler.gd" id="1_wyh6e"]
-[ext_resource type="Resource" uid="uid://pli3cykvrebx" path="res://resources/event_messages_dict.tres" id="2_vbyfm"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="3_nlg8q"]
 [ext_resource type="Resource" uid="uid://c0cs3uw7tqgc" path="res://resources/saves/1/player_stats.tres" id="4_nbtb6"]
 [ext_resource type="Script" path="res://scripts/update_screen_text.gd" id="7_047sd"]
-[ext_resource type="Script" path="res://scripts/menus/fight.gd" id="9_x0vv7"]
-[ext_resource type="Script" path="res://scripts/menus/shop.gd" id="10_784on"]
-[ext_resource type="Script" path="res://scripts/menus/main.gd" id="11_n7bej"]
-[ext_resource type="Script" path="res://scripts/menus/rest.gd" id="12_fnum7"]
-[ext_resource type="Script" path="res://scripts/menus/global.gd" id="12_wcy55"]
-[ext_resource type="Script" path="res://scripts/menus/new_day.gd" id="13_o8kae"]
+[ext_resource type="Script" path="res://scripts/interactions/interaction_manager.gd" id="8_ph3ci"]
+[ext_resource type="PackedScene" uid="uid://dm710dqysxvf2" path="res://scenes/shop.tscn" id="9_hab44"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_p53nm"]
 
-[node name="game" type="Node2D"]
-script = ExtResource("1_bddvy")
-event_messages_resource = ExtResource("2_vbyfm")
+[node name="Game" type="Node2D"]
 
 [node name="UserInputHandler" type="Node" parent="."]
 script = ExtResource("1_wyh6e")
@@ -70,24 +62,9 @@ offset_top = 584.0
 offset_right = 908.0
 offset_bottom = 626.0
 
-[node name="Menus" type="Node" parent="."]
+[node name="InteractionManager" type="Node" parent="."]
+script = ExtResource("8_ph3ci")
 
-[node name="Main" type="Node" parent="Menus"]
-script = ExtResource("11_n7bej")
+[node name="Shop" parent="." instance=ExtResource("9_hab44")]
 
-[node name="Fight" type="Node" parent="Menus"]
-script = ExtResource("9_x0vv7")
-
-[node name="Shop" type="Node" parent="Menus"]
-script = ExtResource("10_784on")
-
-[node name="Rest" type="Node" parent="Menus"]
-script = ExtResource("12_fnum7")
-
-[node name="NewDay" type="Node" parent="Menus"]
-script = ExtResource("13_o8kae")
-
-[node name="Global" type="Node" parent="Menus"]
-script = ExtResource("12_wcy55")
-
-[connection signal="user_input" from="UserInputHandler" to="." method="_on_user_input_handler_user_input"]
+[connection signal="user_input" from="UserInputHandler" to="InteractionManager" method="_on_user_input_handler_user_input"]
