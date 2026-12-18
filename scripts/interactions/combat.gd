@@ -1,4 +1,4 @@
-class_name CombatInteraction extends Interaction
+extends Interaction
 
 const INPUTS := {
 	"attack" : 	["1", "Attack"],

@@ -1,4 +1,4 @@
-class_name ShopInteraction extends Interaction
+extends Interaction
 
 func enter() -> void:
 	print("Welcome to the shop")

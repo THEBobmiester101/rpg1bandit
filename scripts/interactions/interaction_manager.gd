@@ -1,5 +1,8 @@
 extends Node
 
+const MainInteraction = preload("res://scripts/interactions/main.gd")
+
+
 var _interaction_stack: Array[Interaction] = []
 
 func _on_push_interaction(interaction: Interaction) -> void:
@@ -23,18 +26,15 @@ func _on_switch_interaction(interaction: Interaction) -> void:
 	_on_push_interaction(interaction)
 
 
-
 func _ready() -> void:
 	Interaction.game = get_parent()
 	_on_push_interaction(MainInteraction.new())
-
 
 var input_request = null
 func _process(delta: float) -> void:
 	if input_request == null:
 		print()
 		input_request = _interaction_stack[-1].request_input()
-
 
 # map inputs to keys in the input request
 func _on_user_input_handler_user_input(input: String) -> void:
