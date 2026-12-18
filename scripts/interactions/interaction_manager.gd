@@ -1,6 +1,6 @@
 extends Node
 
-const MainInteraction = preload("res://scripts/interactions/main.gd")
+@onready var game : Game = get_parent()
 
 
 var _interaction_stack: Array[Interaction] = []
@@ -10,7 +10,7 @@ func _on_push_interaction(interaction: Interaction) -> void:
 	interaction.push_interaction.connect(_on_push_interaction)
 	interaction.pop_interaction.connect(_on_pop_interaction)
 	interaction.switch_interaction.connect(_on_switch_interaction)
-	print("------------------------")
+	game.screen.printHLine()
 	interaction.enter()
 
 func _on_pop_interaction() -> void:
@@ -19,7 +19,7 @@ func _on_pop_interaction() -> void:
 	interaction.pop_interaction.disconnect(_on_pop_interaction)
 	interaction.switch_interaction.disconnect(_on_switch_interaction)
 	interaction.exit()
-	print("------------------------")
+	game.screen.printHLine()
 	
 func _on_switch_interaction(interaction: Interaction) -> void:
 	_on_pop_interaction()
@@ -27,17 +27,16 @@ func _on_switch_interaction(interaction: Interaction) -> void:
 
 
 func _ready() -> void:
-	Interaction.game = get_parent()
-	_on_push_interaction(MainInteraction.new())
+	Interaction.game = game
 
 var input_request = null
 func _process(delta: float) -> void:
 	if input_request == null:
-		print()
+		game.screen.println()
 		input_request = _interaction_stack[-1].request_input()
 
 # map inputs to keys in the input request
-func _on_user_input_handler_user_input(input: String) -> void:
+func _on_screen_user_input(input: String) -> void:
 	input = input.to_lower()
 	for key in input_request:
 		if input in input_request[key]:

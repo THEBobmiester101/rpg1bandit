@@ -19,9 +19,9 @@ func enter() -> void:
 
 
 func request_input() -> Dictionary:
-	print("What would you like to do?")	
+	game.screen.println("What would you like to do?")	
 	for key in INPUTS:
-		print(INPUTS[key][0], ": ", INPUTS[key][1])
+		game.screen.println(INPUTS[key][0] + ": " + INPUTS[key][1])
 	return INPUTS
 
 
@@ -37,7 +37,7 @@ func handle_input(input: String) -> void:
 	
 	if input == "shop":
 		# the shop is one and the same throughout the game
-		push_interaction.emit(game.find_child("Shop"))
+		push_interaction.emit(game.shop)
 	
 	if input == "newday":
 		push_interaction.emit(NewDayInteraction.new())

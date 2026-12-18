@@ -12,7 +12,7 @@ func enter() -> void:
 # the interaction can make a request for player inputs
 func request_input() -> Dictionary:
 	for key in INPUTS:
-		print(INPUTS[key][0], ": ", INPUTS[key][1])
+		game.screen.println(INPUTS[key][0] + ": " + INPUTS[key][1])
 	return INPUTS
 
 # one of the requested inputs is returned

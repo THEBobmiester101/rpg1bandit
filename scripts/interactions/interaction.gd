@@ -1,7 +1,7 @@
 class_name Interaction extends Node
 
 # all interactions will be able to conveniently reference the game
-static var game: Node
+static var game : Game
 
 # signals to change interactions
 signal push_interaction(type)

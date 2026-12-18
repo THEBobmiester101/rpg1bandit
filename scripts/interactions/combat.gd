@@ -7,12 +7,12 @@ const INPUTS := {
 }
 
 func enter() -> void:
-	print("Welcome to the combat interaction")
+	game.screen.println("Welcome to the combat interaction")
 
 func request_input() -> Dictionary:
-	print("You are fighting: ", get_child(0).name)
+	game.screen.println("You are fighting: " + get_child(0).name)
 	for key in INPUTS:
-		print(INPUTS[key][0], ": ", INPUTS[key][1])
+		game.screen.println(INPUTS[key][0] + ": " + INPUTS[key][1])
 	return INPUTS
 
 func handle_input(input: String) -> void:
@@ -20,5 +20,5 @@ func handle_input(input: String) -> void:
 		pop_interaction.emit()
 
 func exit() -> void:
-	print("Made it out alive")
+	game.screen.println("Made it out alive")
 	queue_free()
