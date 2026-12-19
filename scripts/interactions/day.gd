@@ -2,7 +2,7 @@ extends Interaction
 
 const CombatScene = preload("res://scenes/combat.tscn")
 const RestInteraction = preload("res://scripts/interactions/rest.gd")
-const NewDayInteraction = preload("res://scripts/interactions/new_day.gd")
+const DayInteraction = preload("res://scripts/interactions/day.gd")
 
 
 const INPUTS := {
@@ -13,9 +13,24 @@ const INPUTS := {
 	"quit" :	["5", "Quit", "quit"]
 }
 
+static var num_days = 0
+
+var day_events_summary : Array[String] = [""]
+
 
 func enter() -> void:
-	pass
+	num_days += 1
+	
+	game.screen.println("Another day, another adventure")
+	game.screen.println("Day " + str(num_days) + " begins")
+
+	if num_days > 1:
+		#self.player.assess_health()
+		pass
+	else:
+		#print(player_catchphrase)
+		pass
+	game.screen.printHLine()
 
 
 func request_input() -> Dictionary:
@@ -40,11 +55,15 @@ func handle_input(input: String) -> void:
 		push_interaction.emit(game.shop)
 	
 	if input == "newday":
-		push_interaction.emit(NewDayInteraction.new())
+		switch_interaction.emit(DayInteraction.new())
 	
 	if input == "quit":
 		game.get_tree().quit()
 
 
 func exit() -> void:
-	pass
+	game.screen.printHLine()
+	game.screen.println("Day " + str(num_days) + " ends")
+	if len(day_events_summary) > 0:
+		game.screen.println("Summary:")
+		game.screen.println("- " + "\n- ".join(day_events_summary))
