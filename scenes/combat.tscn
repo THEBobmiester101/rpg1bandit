@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://byk5d3tlwufvy"]
+
+[ext_resource type="Script" path="res://scripts/interactions/combat.gd" id="1_cjior"]
+
+[node name="Combat" type="Node"]
+script = ExtResource("1_cjior")
+
+[node name="EvilEnemy" type="Node" parent="."]

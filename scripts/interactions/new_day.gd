@@ -1,0 +1,24 @@
+extends Interaction
+
+const INPUTS := {
+	"stay" : ["1", "Stay", "stay"],
+	"travel" : ["2", "Travel", "travel"]
+}
+
+# interaction starts
+func enter() -> void:
+	pass
+
+# the interaction can make a request for player inputs
+func request_input() -> Dictionary:
+	for key in INPUTS:
+		game.screen.println(INPUTS[key][0] + ": " + INPUTS[key][1])
+	return INPUTS
+
+# one of the requested inputs is returned
+func handle_input(input: String) -> void:
+	pop_interaction.emit()
+
+# interaction ends
+func exit() -> void:
+	pass
