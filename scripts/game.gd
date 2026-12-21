@@ -1,7 +1,7 @@
 class_name Game extends Node2D
 
 @onready var screen : Screen = $Screen
-@onready var player : Node = $Player
+@onready var player : Player = $Player
 @onready var shop : Node = $Shop
 
 const DayInteraction = preload("res://scripts/interactions/day.gd")

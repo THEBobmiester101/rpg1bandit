@@ -21,4 +21,5 @@ func handle_input(input: String) -> void:
 
 func exit() -> void:
 	game.screen.println("Made it out alive")
+	game.player.can_fight = false
 	queue_free()

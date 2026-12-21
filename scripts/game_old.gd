@@ -16,8 +16,6 @@ var LINE_BREAK := "----------------------------------"
 var num_days := 0
 var num_wins := 0
 var num_gold_total := 0
-var fight_permission := true
-var rest_permission := true
 
 enum GameState { MAIN, FIGHT, SHOP, REST, NEWDAY }
 enum UserInputState { AWAITING, PROCESSING}
@@ -40,10 +38,6 @@ var user_input := ""			# user's input BEFORE validation
 var user_input_validated := ""	# user's input AFTER validation
 
 # these vars were originally imported from other scripts and have not all been implemented
-var player_name := "<TOM CROSS>"
-var day_events_summary := [""]
-var player_catchphrase := "...I need a drink"
-
 
 func _init() -> void:
 	# make local copy of player's stats for profile saving/loading later in development

@@ -28,9 +28,11 @@ func enter() -> void:
 		#self.player.assess_health()
 		pass
 	else:
-		#print(player_catchphrase)
-		pass
+		game.player.say(game.player.catch_phrase)
 	game.screen.printHLine()
+	
+	game.player.can_fight = true
+	game.player.can_rest = true
 
 
 func request_input() -> Dictionary:
@@ -42,13 +44,19 @@ func request_input() -> Dictionary:
 
 func handle_input(input: String) -> void:
 	if input == "fight":
-		# the combat scene is re-instantiated every time
-		var combat = CombatScene.instantiate()
-		game.add_child(combat)
-		push_interaction.emit(combat)
+		if game.player.can_fight:
+			# the combat scene is re-instantiated every time
+			var combat = CombatScene.instantiate()
+			game.add_child(combat)
+			push_interaction.emit(combat)
+		else:
+			game.screen.println("Can't fight any more today")
 	
 	if input == "rest":
-		push_interaction.emit(RestInteraction.new())
+		if game.player.can_rest:
+			push_interaction.emit(RestInteraction.new())
+		else:
+			game.screen.println("Can't rest any more today")
 	
 	if input == "shop":
 		# the shop is one and the same throughout the game
