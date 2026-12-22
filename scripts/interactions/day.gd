@@ -4,6 +4,8 @@ const CombatScene = preload("res://scenes/combat.tscn")
 const RestInteraction = preload("res://scripts/interactions/rest.gd")
 const DayInteraction = preload("res://scripts/interactions/day.gd")
 
+var event_messages_dict = preload("res://resources/event messages/new_day_messages.tres")
+
 
 const INPUTS := {
 	"fight" : 	["1", "Find enemy to fight", "fight"],
@@ -21,7 +23,7 @@ var day_events_summary : Array[String] = [""]
 func enter() -> void:
 	num_days += 1
 	
-	game.screen.println("Another day, another adventure")
+	game.screen.println(event_messages_dict.get_meta("new_day_messages")[0])
 	game.screen.println("Day " + str(num_days) + " begins")
 
 	if num_days > 1:
