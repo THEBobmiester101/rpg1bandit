@@ -10,7 +10,8 @@ func enter() -> void:
 	game.screen.println("Welcome to the combat interaction")
 
 func request_input() -> Dictionary:
-	game.screen.println("You are fighting: " + get_child(0).name)
+	game.screen.print("You are fighting: ")
+	game.screen.println(get_child(0).name, "color=red")
 	for key in INPUTS:
 		game.screen.println(INPUTS[key][0] + ": " + INPUTS[key][1])
 	return INPUTS

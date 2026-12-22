@@ -5,12 +5,18 @@ signal user_input(input)
 @onready var text_history : RichTextLabel = $TextHistory
 @onready var text_input : LineEdit = $TextInput
 
+var default_color_bbc : String = "[color=white]"
 
-func print(text):
-	text_history.append_text(text)
+func print(text, bbc_effect = ""):
+	var before = ""
+	var after = ""
+	if not bbc_effect.is_empty():
+		before = "[" + bbc_effect + "]"
+		after = default_color_bbc if "color" in bbc_effect else "[/" + bbc_effect + "]"
+	text_history.append_text(before + text + after)
 
-func println(text = ""):
-	self.print(text + "\n")
+func println(text = "", bbc_effect = ""):
+	self.print(text + "\n", bbc_effect)
 
 func printHLine():
 	self.println("----------------------------------")

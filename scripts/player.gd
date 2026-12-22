@@ -3,7 +3,7 @@ class_name Player extends Node
 @export var stats := Resource
 
 var char_name : String = "TOM CROSS"
-var catch_phrase : String = "...I need a drink"
+var catch_phrase : String = "[wave]...I need a drink[/wave]"
 var can_fight : bool = true
 var can_rest : bool = true
 
