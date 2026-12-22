@@ -6,8 +6,17 @@ const INPUTS := {
 	"flee" : 	["3", "Flee"]
 }
 
+@export var enemy_generator : Node
+var children : Array[Node]
+
 func enter() -> void:
 	game.screen.println("Welcome to the combat interaction")
+	children = []
+	for child in get_children():
+		children.append(child)
+		if child.has_method("generate_enemy"):
+			print(child.name + " has method generate enemy")
+			child.generate_enemy()
 
 func request_input() -> Dictionary:
 	game.screen.print("You are fighting: ")

@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://byk5d3tlwufvy"]
+[gd_scene load_steps=3 format=3 uid="uid://byk5d3tlwufvy"]
 
 [ext_resource type="Script" path="res://scripts/interactions/combat.gd" id="1_cjior"]
+[ext_resource type="Script" path="res://scripts/enemy_generator.gd" id="2_wfkl5"]
 
-[node name="Combat" type="Node"]
+[node name="Combat" type="Node" node_paths=PackedStringArray("enemy_generator")]
 script = ExtResource("1_cjior")
+enemy_generator = NodePath("EnemyGenerator")
 
 [node name="EvilEnemy" type="Node" parent="."]
+
+[node name="EnemyGenerator" type="Node" parent="."]
+script = ExtResource("2_wfkl5")
