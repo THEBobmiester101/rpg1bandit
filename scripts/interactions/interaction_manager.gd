@@ -30,16 +30,23 @@ func _ready() -> void:
 	Interaction.game = game
 
 var input_request = null
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if input_request == null:
 		game.screen.println()
 		input_request = _interaction_stack[-1].request_input()
+		if not input_request:
+			input_request = null
 
 # map inputs to keys in the input request
 func _on_screen_user_input(input: String) -> void:
-	input = input.to_lower()
+	var input_lower = input.to_lower()
 	for key in input_request:
-		if input in input_request[key]:
-			_interaction_stack[-1].handle_input(key)
+		for string in input_request[key]:
+			if input_lower == string.to_lower():
+				_interaction_stack[-1].handle_input(key)
+				input_request = null
+				return
+		if key == "custom":
+			_interaction_stack[-1].handle_input(input)	# custom inputs retain their casing (uppercase/lowercase/mixed)
 			input_request = null
 			return

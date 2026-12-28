@@ -42,6 +42,7 @@ func exit() -> void:
 	enemies.clear()
 	queue_free()
 
+
 #-------------------------------
 #region: RANDOM ENEMY GENERATION
 #-------------------------------
