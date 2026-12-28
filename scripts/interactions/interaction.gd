@@ -18,7 +18,7 @@ func enter() -> void:
 # the interaction can make a request for player inputs
 func request_input() -> Dictionary:
 	return {}
-
+	
 # one of the requested inputs is returned
 func handle_input(input: String) -> void:
 	pass

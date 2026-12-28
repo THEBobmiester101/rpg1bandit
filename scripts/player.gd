@@ -2,14 +2,22 @@ class_name Player extends Node
 
 @export var stats := Resource
 
-var char_name : String = "TOM CROSS"
-var catch_phrase : String = "[wave]...I need a drink[/wave]"
+var char_name : String = ""
+var catch_phrase : String = ""
 var can_fight : bool = true
 var can_rest : bool = true
 
+#region: Combat stats
+@export var max_health := 10
+var health : int
+@export var attack := 1
+@export var crit_chance := 1
+@export var crit_damage := 1
+@export var speed := 1
+##region
 
 func _ready() -> void:
-	stats.health = stats.max_health
+	health = max_health
 
 
 func say(text: String):
