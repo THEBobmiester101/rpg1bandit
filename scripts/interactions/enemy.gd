@@ -1,23 +1,49 @@
-class_name Enemy extends Node
+class_name Enemy extends Interaction
 
-#-------------------------------
+#region: BASIC INTERACTION FUNCTIONS
+
+const INPUTS := {
+	"attack" : 	["1", "Attack"],
+	"dodge" : 	["2", "Dodge"],
+	"flee" : 	["3", "Flee"]
+}
+
+func enter() -> void:
+	game.screen.println("You are fighting: " + name)
+
+func request_input() -> Dictionary:
+	game.screen.println("What would you like to do?")
+	for key in INPUTS:
+		game.screen.println(INPUTS[key][0] + ": " + INPUTS[key][1])
+	return INPUTS
+
+func handle_input(input: String) -> void:
+	if input == "flee":
+		pop_interaction.emit()					# Exit enemy interaction
+		get_parent().pop_interaction.emit()		# our own signals got disconnected so exit combat interaction this way
+
+func exit() -> void:
+	pass
+
+#endregion
+
+
 #region: RANDOM ENEMY GENERATION
-#-------------------------------
 
-#region: danger variables
+# danger variables
 var attack_min : int = 1
 var attack_max : int = 4
 var crit_min : 	 int = 1
 var crit_max :	 int = 3
 
-#region: toughness variables
+# toughness variables
 var health_min : int = 1
 var health_max : int = 10
 var health_multiplier : int = 3
 var natural_armor_min : int = 0
 var natural_armor_max : int = 2
 
-#region: swiftness variables
+# swiftness variables
 var dodge_min : int = -2
 var dodge_max : int = 3
 
@@ -124,3 +150,5 @@ func get_threshold(stat_info : String, hybrid_stat_str := "") -> Variant:
 			output += stat_thresholds[highest_id][stat_info]
 			
 	return output
+
+#endregion

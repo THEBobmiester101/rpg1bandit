@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://foepi2386mux"]
 
-[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_8ni6w"]
+[ext_resource type="Script" path="res://scripts/interactions/enemy.gd" id="1_8ni6w"]
 
 [node name="Enemy" type="Node"]
 script = ExtResource("1_8ni6w")
