@@ -21,4 +21,5 @@ func handle_input(input: String) -> void:
 
 # interaction ends
 func exit() -> void:
+	game.player.can_fight = false
 	game.player.can_rest = false
