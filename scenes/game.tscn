@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_bddvy"]
 [ext_resource type="Script" path="res://scripts/screen.gd" id="2_d6lg7"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="3_nlg8q"]
-[ext_resource type="Resource" uid="uid://c0cs3uw7tqgc" path="res://resources/saves/1/player_stats.tres" id="4_nbtb6"]
 [ext_resource type="Script" path="res://scripts/interactions/interaction_manager.gd" id="8_ph3ci"]
 [ext_resource type="PackedScene" uid="uid://dm710dqysxvf2" path="res://scenes/shop.tscn" id="9_hab44"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_p53nm"]
+
+[sub_resource type="Resource" id="Resource_mk8jo"]
+resource_local_to_scene = true
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_bddvy")
@@ -54,7 +56,7 @@ script = ExtResource("8_ph3ci")
 
 [node name="Player" type="Node" parent="."]
 script = ExtResource("3_nlg8q")
-stats = ExtResource("4_nbtb6")
+stats = SubResource("Resource_mk8jo")
 
 [node name="Shop" parent="." instance=ExtResource("9_hab44")]
 
